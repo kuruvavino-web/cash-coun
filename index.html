@@ -6,8 +6,8 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Cash Count – Instant Credit Limit &amp; EMI Eligibility Check (₹1,000 – ₹6,00,000)</title>
-  <meta name="description" content="Set your desired credit limit from ₹1,000 up to ₹6,00,000 on Cash Count and check instant digital loan or EMI eligibility through partner portals." />
+  <title>Cash Count – Instant Credit Limit &amp; Eligibility Check (₹1,000 – ₹6,00,000)</title>
+  <meta name="description" content="Set your desired credit limit from ₹1,000 up to ₹6,00,000 on Cash Count and check instant digital eligibility and KYC through partner portals." />
   <meta name="robots" content="index, follow" />
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -34,22 +34,10 @@
       box-shadow: 0 10px 28px rgba(0, 41, 83, 0.08);
     }
     @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); opacity: 0.94; }
-      50% { transform: scale(1.05); opacity: 1; }
-    }
-    @keyframes sheenSlide {
-      0% { transform: translateX(-120%); }
-      100% { transform: translateX(220%); }
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.04); opacity: 1; }
     }
     .anim-badge { animation: pulseGlow 2.4s ease-in-out infinite; }
-    .cta-sheen::after {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; width: 45%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
-      animation: sheenSlide 2.8s ease-in-out infinite;
-      pointer-events: none;
-    }
     input[type=range].cc-slider {
       -webkit-appearance: none; appearance: none; width: 100%; height: 10px;
       border-radius: 999px; background: #E2E8F0; outline: none; cursor: pointer;
@@ -72,6 +60,7 @@
 
   <!-- PUBLIC VIEW -->
   <div id="publicView">
+    <!-- Full-Width Navy Header -->
     <header class="w-full bg-navy-900 text-white sticky top-0 z-30 border-b border-navy-800">
       <div class="w-full max-w-md sm:max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
         <a href="#" class="flex items-center gap-2 shrink-0">
@@ -84,63 +73,75 @@
       </div>
     </header>
 
-    <main class="stage-bg min-h-[calc(100vh-3.5rem)] flex items-center py-3 sm:py-7 px-3 sm:px-4 border-b border-slate-200">
-      <div class="w-full max-w-md mx-auto card-box p-4 sm:p-6">
+    <!-- MOBILE-FIRST SINGLE-SCREEN EXPERIENCE -->
+    <main class="stage-bg min-h-[calc(100vh-3.5rem)] flex flex-col justify-start sm:justify-center pt-2.5 pb-4 sm:py-6 px-3 sm:px-4 border-b border-slate-200">
+      <div class="w-full max-w-md mx-auto space-y-2">
 
-        <div class="text-center space-y-1">
-          <h1 id="uiMainHeading" class="text-lg sm:text-2xl font-extrabold text-navy-800 leading-snug">
-            మీకు ఎంత క్రెడిట్ లిమిట్ కావాలో సెట్ చేసుకోండి!
-          </h1>
-          <p id="uiSubHeading" class="text-xs text-slate-500 font-medium">
-            Slide from <strong>₹1,000</strong> up to <strong>₹6,00,000</strong> &amp; tap to check
+        <!-- Top Gap Strip ("You Get" — Fits neatly on small mobile screens, 0ms lag) -->
+        <div class="bg-white border border-slate-200/90 rounded-2xl px-3 py-2 shadow-sm flex items-center justify-between gap-2 text-[11px]">
+          <span class="px-2 py-0.5 rounded-md bg-navy-900 text-white font-extrabold uppercase tracking-wide shrink-0 text-[10px]">You Get</span>
+          <span id="uiYouGetText" class="font-bold text-navy-800 truncate">Instant Eligibility Check • Quick KYC</span>
+          <span class="text-emerald-600 font-extrabold shrink-0">✓ Free</span>
+        </div>
+
+        <!-- Main Interactive Card -->
+        <div class="card-box p-4 sm:p-6">
+          <div class="text-center space-y-1">
+            <h1 id="uiMainHeading" class="text-lg sm:text-2xl font-extrabold text-navy-800 leading-snug">
+              మీకు ఎంత క్రెడిట్ లిమిట్ కావాలో సెట్ చేసుకోండి!
+            </h1>
+            <p id="uiSubHeading" class="text-xs text-slate-500 font-medium">
+              Slide &amp; try your limit up to <strong>₹6,00,000</strong> to check eligibility
+            </p>
+          </div>
+
+          <div class="mt-2.5 mb-2.5 px-3 py-3 rounded-2xl bg-slate-50 border border-slate-200/90 text-center">
+            <div class="flex items-center justify-center gap-2 flex-wrap">
+              <span id="liveAmountText" class="text-3xl sm:text-4xl font-black text-navy-800 tracking-tight leading-none">₹3,50,000</span>
+              <span id="tierTag" class="px-2.5 py-1 rounded-full bg-orange-500 text-white text-[11px] font-extrabold leading-none anim-badge">Popular Limit</span>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 my-2.5">
+            <input type="range" id="amountSlider" class="cc-slider" min="1000" max="600000" step="1000" value="350000" aria-label="Credit limit slider" />
+            <div class="flex justify-between text-[11px] font-bold text-slate-500">
+              <span>₹1,000</span>
+              <span id="sliderCurrentLabel" class="text-navy-800 font-extrabold">₹3,50,000</span>
+              <span>₹6,00,000</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5 sm:gap-2 mb-3.5">
+            <button type="button" data-preset="50000" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-navy-800 font-extrabold text-xs cursor-pointer">₹50,000</button>
+            <button type="button" data-preset="150000" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-navy-800 font-extrabold text-xs cursor-pointer">₹1.5L</button>
+            <button type="button" data-preset="350000" class="preset-btn py-2 px-1 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-600 font-extrabold text-xs cursor-pointer">₹3.5L</button>
+            <button type="button" data-preset="600000" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-navy-800 font-extrabold text-xs cursor-pointer leading-tight">
+              ₹6L <span class="block text-[9px] text-orange-600 font-bold">Max</span>
+            </button>
+          </div>
+
+          <button type="button" id="getAmountCta"
+            class="w-full py-3.5 px-5 rounded-xl bg-orange-500 hover:bg-orange-600 active:scale-[0.99] text-white font-extrabold text-base shadow-md shadow-orange-500/20 transition flex items-center justify-center gap-2 cursor-pointer">
+            <span id="ctaLabelText">Check Your Eligibility</span>
+            <span class="font-black">→</span>
+          </button>
+
+          <p class="text-[11px] text-center text-slate-500 mt-2 leading-snug">
+            Quick digital KYC &amp; partner eligibility check.
+            <button type="button" data-open-modal="termsModal" class="modal-trigger underline font-bold text-navy-800 cursor-pointer">Terms apply.</button>
           </p>
         </div>
 
-        <div class="mt-3 mb-3 px-3 py-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 text-center">
-          <div class="flex items-center justify-center gap-2 flex-wrap">
-            <span id="liveAmountText" class="text-3xl sm:text-4xl font-black text-navy-800 tracking-tight leading-none">₹3,50,000</span>
-            <span id="tierTag" class="px-2.5 py-1 rounded-full bg-orange-500 text-white text-[11px] font-extrabold leading-none anim-badge">Popular Limit</span>
-          </div>
-        </div>
-
-        <div class="space-y-1.5 my-3">
-          <input type="range" id="amountSlider" class="cc-slider" min="1000" max="600000" step="1000" value="350000" aria-label="Credit limit slider" />
-          <div class="flex justify-between text-[11px] font-bold text-slate-500">
-            <span id="uiMinLabel">₹1,000</span>
-            <span id="sliderCurrentLabel" class="text-navy-800 font-extrabold">₹3,50,000</span>
-            <span id="uiMaxLabel">₹6,00,000</span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-4 gap-1.5 sm:gap-2 mb-4">
-          <button type="button" data-preset="50000" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-navy-800 font-extrabold text-xs cursor-pointer">₹50,000</button>
-          <button type="button" data-preset="150000" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-navy-800 font-extrabold text-xs cursor-pointer">₹1.5L</button>
-          <button type="button" data-preset="350000" class="preset-btn py-2 px-1 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-600 font-extrabold text-xs cursor-pointer">₹3.5L</button>
-          <button type="button" data-preset="600000" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-navy-800 font-extrabold text-xs cursor-pointer leading-tight">
-            ₹6L <span class="block text-[9px] text-orange-600 font-bold">Max</span>
-          </button>
-        </div>
-
-        <button type="button" id="getAmountCta"
-          class="cta-sheen relative overflow-hidden w-full py-3.5 px-5 rounded-xl bg-orange-500 hover:bg-orange-600 active:scale-[0.99] text-white font-extrabold text-base shadow-md shadow-orange-500/20 transition flex items-center justify-center gap-2 cursor-pointer">
-          <span id="ctaLabelText">Get the Amount</span>
-          <span class="font-black">→</span>
-        </button>
-
-        <p class="text-[11px] text-center text-slate-500 mt-2.5 leading-snug">
-          Subject to partner eligibility &amp; KYC verification.
-          <button type="button" data-open-modal="termsModal" class="modal-trigger underline font-bold text-navy-800 cursor-pointer">Terms apply.</button>
-        </p>
       </div>
     </main>
 
     <!-- BELOW THE FOLD: SEO & FAQ -->
-    <section class="py-10 px-4 bg-white border-b border-slate-200">
-      <div class="max-w-3xl mx-auto space-y-5">
+    <section class="py-8 px-4 bg-white border-b border-slate-200">
+      <div class="max-w-3xl mx-auto space-y-4">
         <div class="space-y-1.5">
-          <h2 class="text-lg sm:text-xl font-black text-navy-800">Cash Count – Online Credit Limit &amp; Loan Eligibility Estimator</h2>
+          <h2 class="text-lg sm:text-xl font-black text-navy-800">Cash Count – Online Credit Limit &amp; Eligibility Estimator</h2>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Cash Count lets users select an illustrative credit or loan requirement from <strong>₹1,000 to ₹6,00,000</strong> and redirect directly to authorized lending or EMI card partner portals for eligibility checks and digital KYC.
+            Cash Count lets users try an illustrative credit or loan requirement from <strong>₹1,000 to ₹6,00,000</strong> and redirect directly to authorized lending or EMI partner portals for quick eligibility and KYC verification.
           </p>
         </div>
         <div class="space-y-2">
@@ -149,8 +150,8 @@
             <p class="text-xs text-slate-600 mt-1 leading-relaxed">No. Cash Count is an independent discovery and estimation tool, not a bank or NBFC. Final limit and approval depend on the partner institution and KYC verification.</p>
           </div>
           <div class="rounded-xl border border-slate-200 p-3.5">
-            <h3 class="font-bold text-navy-800 text-xs sm:text-sm">Is there any fee to use Cash Count?</h3>
-            <p class="text-xs text-slate-600 mt-1 leading-relaxed">No upfront fee is charged by Cash Count. Never share OTPs or bank passwords with anyone.</p>
+            <h3 class="font-bold text-navy-800 text-xs sm:text-sm">Is there any fee to check eligibility on Cash Count?</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">No fee is charged by Cash Count. Never share OTPs or bank passwords with anyone.</p>
           </div>
         </div>
       </div>
@@ -178,7 +179,7 @@
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl relative">
       <button type="button" id="closeAdminGateBtn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 font-bold text-slate-600 cursor-pointer">✕</button>
       <h2 class="text-lg font-black text-navy-800">Cash Count Master Admin</h2>
-      <p class="text-xs text-slate-500 mt-1">Global Control: Updates sync live across all devices &amp; URLs.</p>
+      <p class="text-xs text-slate-500 mt-1">Updates sync automatically across all devices &amp; URLs.</p>
       <form id="adminGateForm" class="space-y-3.5 mt-4">
         <input type="password" id="adminPinInput" required placeholder="Enter PIN (default: ccadmin2026)"
           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-navy-800" />
@@ -196,7 +197,7 @@
       <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="font-black text-sm sm:text-base">Cash Count • Master Control</span>
-          <span id="syncStatusPill" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">● Live Cloud Sync</span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">● Live Cloud Sync</span>
         </div>
         <div class="flex gap-2">
           <button type="button" id="adminToSiteBtn" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-xs cursor-pointer">Live View</button>
@@ -206,12 +207,11 @@
     </header>
 
     <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
-      <!-- Cloud Sync Status / Restart Default Settings -->
       <div class="bg-white rounded-2xl p-5 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 class="font-black text-navy-800 text-base">Global Server &amp; Cache Control</h3>
-          <p id="cloudNote" class="text-[11px] text-slate-500 mt-0.5">
-            Every change saved below updates automatically on all mobile &amp; desktop devices.
+          <p class="text-[11px] text-slate-500 mt-0.5">
+            Fast zero-lag frontend. Every change saved below updates live across all devices.
           </p>
         </div>
         <button type="button" id="restartDefaultBtn" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs cursor-pointer shadow-sm">
@@ -219,7 +219,6 @@
         </button>
       </div>
 
-      <!-- Full Frontend & Redirect Settings -->
       <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
         <h3 class="font-black text-navy-800 text-base">Frontend Content &amp; Main Redirect URL</h3>
         <form id="masterSettingsForm" class="grid sm:grid-cols-12 gap-3.5">
@@ -239,6 +238,10 @@
           <div class="sm:col-span-4">
             <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">CTA Button Text</label>
             <input type="text" id="ctaTextField" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold" />
+          </div>
+          <div class="sm:col-span-12">
+            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">"You Get" Top Strip Text</label>
+            <input type="text" id="youGetField" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold" />
           </div>
           <div class="sm:col-span-8">
             <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Main Headline (Telugu / English)</label>
@@ -264,7 +267,6 @@
         </form>
       </div>
 
-      <!-- Influencer Links Manager -->
       <div class="grid md:grid-cols-12 gap-6 items-start">
         <div class="md:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
           <h3 id="subFormHeading" class="font-black text-navy-800 text-base">Add Influencer Link</h3>
@@ -316,7 +318,7 @@
         <button type="button" class="close-m w-7 h-7 rounded-full bg-slate-100 font-bold cursor-pointer">✕</button>
       </div>
       <p><strong>1. Platform Role:</strong> Cash Count is an independent estimation and referral platform, not a bank, NBFC, or direct lender.</p>
-      <p><strong>2. Multi-Campaign Redirects:</strong> Clicking <strong>Get the Amount</strong> redirects to partner loan, EMI card, or credit portals depending on the active campaign/link. All terms, interest/APR, fees, and approvals are governed by the partner institution.</p>
+      <p><strong>2. Multi-Campaign Redirects:</strong> Clicking <strong>Check Your Eligibility</strong> redirects to partner loan, EMI, or credit portals depending on the active campaign/link. All terms, fees, and approvals are governed by the partner institution.</p>
       <p><strong>3. Illustrative Slider:</strong> Slider amounts (₹1,000 – ₹6,00,000) are illustrative only and do not guarantee sanction or credit limit. Approval requires partner eligibility &amp; KYC verification.</p>
       <p><strong>4. No Upfront Charges:</strong> Cash Count charges zero upfront fees. Never share OTPs or banking credentials.</p>
     </div>
@@ -336,14 +338,15 @@
     document.addEventListener('DOMContentLoaded', async () => {
       const FIREBASE_DB_URL = "https://cash-count-live-default-rtdb.asia-southeast1.firebasedatabase.app";
 
-      const STORAGE_KEY = 'cashcount_master_v7';
+      const STORAGE_KEY = 'cashcount_master_v9';
       const DEFAULT_CONFIG = {
         adminPin: 'ccadmin2026',
         brandName: 'Cash Count',
         topBadge: 'Up to ₹6,00,000',
+        youGetText: 'Instant Eligibility Check • Quick KYC',
         mainHeading: 'మీకు ఎంత క్రెడిట్ లిమిట్ కావాలో సెట్ చేసుకోండి!',
-        subHeading: 'Slide from ₹1,000 up to ₹6,00,000 & tap to check',
-        ctaText: 'Get the Amount',
+        subHeading: 'Slide & try your limit up to ₹6,00,000 to check eligibility',
+        ctaText: 'Check Your Eligibility',
         defaultAmount: 350000,
         defaultRedirectUrl: 'https://ck.monetizedeal.com/c?o=609400845c31a47c0b733516&a=69c00d1e5ded927554',
         subLinks: [],
@@ -411,9 +414,7 @@
               localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             }
           }
-        } catch (err) {
-          console.warn('Cloud fetch fallback to local:', err);
-        }
+        } catch {}
       }
 
       async function pushGlobalConfig(customToast) {
@@ -479,6 +480,7 @@
       function applyFrontendConfig() {
         document.getElementById('uiBrandName').textContent = state.brandName || DEFAULT_CONFIG.brandName;
         document.getElementById('uiTopBadge').textContent = state.topBadge || DEFAULT_CONFIG.topBadge;
+        document.getElementById('uiYouGetText').textContent = state.youGetText || DEFAULT_CONFIG.youGetText;
         document.getElementById('uiMainHeading').textContent = state.mainHeading || DEFAULT_CONFIG.mainHeading;
         document.getElementById('uiSubHeading').textContent = state.subHeading || DEFAULT_CONFIG.subHeading;
         document.getElementById('ctaLabelText').textContent = state.ctaText || DEFAULT_CONFIG.ctaText;
@@ -488,8 +490,8 @@
       slider.addEventListener('input', (e) => setAmount(e.target.value));
       presetBtns.forEach((b) => b.addEventListener('click', () => setAmount(b.dataset.preset)));
 
-      await pullGlobalConfig();
       applyFrontendConfig();
+      pullGlobalConfig().then(applyFrontendConfig);
 
       const params = new URLSearchParams(window.location.search);
       const creatorKey = slugCode(params.get('c') || params.get('ref') || params.get('id') || '');
@@ -507,11 +509,10 @@
       let busy = false;
       const ctaBtn = document.getElementById('getAmountCta');
       const ctaLabelText = document.getElementById('ctaLabelText');
-      ctaBtn.addEventListener('click', async () => {
+      ctaBtn.addEventListener('click', () => {
         if (busy) return;
         busy = true;
         ctaLabelText.textContent = 'Redirecting';
-        await pullGlobalConfig();
         const dest = resolveExactDestination();
         window.location.href = dest;
       });
@@ -580,6 +581,7 @@
         state.brandName = document.getElementById('brandNameField').value.trim() || DEFAULT_CONFIG.brandName;
         state.topBadge = document.getElementById('topBadgeField').value.trim() || DEFAULT_CONFIG.topBadge;
         state.ctaText = document.getElementById('ctaTextField').value.trim() || DEFAULT_CONFIG.ctaText;
+        state.youGetText = document.getElementById('youGetField').value.trim() || DEFAULT_CONFIG.youGetText;
         state.mainHeading = document.getElementById('headingField').value.trim() || DEFAULT_CONFIG.mainHeading;
         state.subHeading = document.getElementById('subHeadingField').value.trim() || DEFAULT_CONFIG.subHeading;
         state.defaultAmount = parseInt(document.getElementById('defaultAmtField').value, 10) || 350000;
@@ -641,6 +643,7 @@
         document.getElementById('brandNameField').value = state.brandName || '';
         document.getElementById('topBadgeField').value = state.topBadge || '';
         document.getElementById('ctaTextField').value = state.ctaText || '';
+        document.getElementById('youGetField').value = state.youGetText || '';
         document.getElementById('headingField').value = state.mainHeading || '';
         document.getElementById('subHeadingField').value = state.subHeading || '';
         document.getElementById('defaultAmtField').value = state.defaultAmount || 350000;
