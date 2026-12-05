@@ -41,26 +41,27 @@
       theme: {
         extend: {
           fontFamily: { sans: ['Inter', 'Noto Sans Telugu', 'sans-serif'] },
-          colors: { navy: { 900: '#0B132B', 800: '#1C2541' } }
+          colors: { navy: { 900: '#002953', 800: '#0B132B' } }
         }
       }
     }
   </script>
   <style>
     body { font-family: 'Inter', 'Noto Sans Telugu', sans-serif; background: #FFFFFF; color: #0B132B; }
-    .clean-stage {
-      background: linear-gradient(180deg, #F8FAFC 0%, #EEF2F6 100%);
-    }
-    .sharp-card {
-      box-shadow: 0 16px 38px -10px rgba(11, 19, 43, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.06);
+    .stage-bg { background: #F4F7FA; }
+    .card-box {
+      background: #FFFFFF;
+      border-radius: 24px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 12px 30px rgba(0, 41, 83, 0.08);
     }
     input[type=range].cc-slider {
-      -webkit-appearance: none; appearance: none; width: 100%; height: 10px;
+      -webkit-appearance: none; appearance: none; width: 100%; height: 9px;
       border-radius: 999px; background: #E2E8F0; outline: none; cursor: pointer;
     }
     input[type=range].cc-slider::-webkit-slider-thumb {
-      -webkit-appearance: none; appearance: none; width: 30px; height: 30px;
-      border-radius: 50%; background: #F97316; border: 4px solid #FFFFFF;
+      -webkit-appearance: none; appearance: none; width: 28px; height: 28px;
+      border-radius: 50%; background: #F97316; border: 3.5px solid #FFFFFF;
       box-shadow: 0 3px 10px rgba(249, 115, 22, 0.45); cursor: pointer;
     }
   </style>
@@ -76,110 +77,110 @@
 
   <!-- PUBLIC VIEW -->
   <div id="publicView">
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-      <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
+    <!-- Cohesive Dark Navy Top Header -->
+    <header class="bg-navy-900 text-white sticky top-0 z-30 shadow-sm">
+      <div class="max-w-4xl mx-auto px-4 h-13 sm:h-14 flex items-center justify-between">
         <a href="#" class="flex items-center gap-2">
-          <span class="w-8 h-8 rounded-full bg-navy-900 text-white font-black text-base flex items-center justify-center">₹</span>
-          <span class="font-black text-navy-900 text-lg tracking-tight">Cash Count</span>
+          <span class="w-7 h-7 rounded-full bg-white text-navy-900 font-black text-sm flex items-center justify-center">₹</span>
+          <span class="font-black text-white text-base sm:text-lg tracking-tight">Cash Count</span>
         </a>
-        <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
-          Check Credit Limit
+        <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-white text-[11px] font-bold">
+          Up to ₹6,00,000
         </span>
       </div>
     </header>
 
-    <!-- MOBILE-FIRST CURIOSITY SLIDER (Fits cleanly in single mobile screen without scrolling) -->
-    <main class="clean-stage min-h-[calc(100vh-3.5rem)] flex items-center py-3 sm:py-8 px-3 sm:px-4 border-b border-slate-200">
-      <div class="w-full max-w-md mx-auto bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 sharp-card relative overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-navy-900 via-blue-600 to-orange-500"></div>
+    <!-- MOBILE-FIRST SINGLE-SCREEN SLIDER (Fits cleanly without scrolling) -->
+    <main class="stage-bg min-h-[calc(100vh-3.25rem)] sm:min-h-[calc(100vh-3.5rem)] flex items-center py-2.5 sm:py-7 px-3 sm:px-4 border-b border-slate-200">
+      <div class="w-full max-w-md mx-auto card-box p-4 sm:p-6">
 
         <div class="text-center space-y-1">
-          <h1 class="text-xl sm:text-2xl font-extrabold text-navy-900 leading-snug">
+          <h1 class="text-lg sm:text-2xl font-extrabold text-navy-800 leading-snug">
             మీకు ఎంత క్రెడిట్ లిమిట్ కావాలో సెట్ చేసుకోండి!
           </h1>
-          <p class="text-xs sm:text-sm text-slate-500 font-medium">
-            Slide from <strong>₹1,000</strong> up to <strong>₹6,00,000</strong> to check eligibility
+          <p class="text-xs text-slate-500 font-medium">
+            Slide from <strong>₹1,000</strong> up to <strong>₹6,00,000</strong> &amp; tap to check
           </p>
         </div>
 
-        <!-- Amount + Inline Badge -->
-        <div class="mt-3.5 mb-3.5 px-3.5 py-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 text-center">
+        <!-- Amount + Inline Status Badge -->
+        <div class="mt-3 mb-3 px-3 py-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
           <div class="flex items-center justify-center gap-2 flex-wrap">
-            <span id="liveAmountText" class="text-3xl sm:text-[38px] font-black text-navy-900 tracking-tight leading-none">₹3,50,000</span>
+            <span id="liveAmountText" class="text-3xl sm:text-4xl font-black text-navy-800 tracking-tight leading-none">₹3,50,000</span>
             <span id="tierTag" class="px-2.5 py-1 rounded-full bg-orange-500 text-white text-[11px] font-extrabold leading-none">Popular Limit</span>
           </div>
         </div>
 
         <!-- Slider -->
-        <div class="space-y-1.5 my-3.5">
+        <div class="space-y-1.5 my-3">
           <input type="range" id="amountSlider" class="cc-slider" min="1000" max="600000" step="1000" value="350000" aria-label="Credit limit slider" />
-          <div class="flex justify-between text-xs font-bold text-slate-500">
+          <div class="flex justify-between text-[11px] font-bold text-slate-500">
             <span>₹1,000</span>
-            <span id="sliderCurrentLabel" class="text-navy-900 font-extrabold">₹3,50,000</span>
+            <span id="sliderCurrentLabel" class="text-navy-800 font-extrabold">₹3,50,000</span>
             <span>₹6,00,000</span>
           </div>
         </div>
 
-        <!-- Preset Buttons -->
-        <div class="grid grid-cols-4 gap-2 mb-4">
-          <button type="button" data-preset="50000" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-navy-900 font-extrabold text-xs cursor-pointer">₹50,000</button>
-          <button type="button" data-preset="150000" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-navy-900 font-extrabold text-xs cursor-pointer">₹1.5L</button>
+        <!-- 4 Quick Presets -->
+        <div class="grid grid-cols-4 gap-1.5 sm:gap-2 mb-4">
+          <button type="button" data-preset="50000" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-navy-800 font-extrabold text-xs cursor-pointer">₹50,000</button>
+          <button type="button" data-preset="150000" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-navy-800 font-extrabold text-xs cursor-pointer">₹1.5L</button>
           <button type="button" data-preset="350000" class="preset-btn py-2 px-1 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-600 font-extrabold text-xs cursor-pointer">₹3.5L</button>
-          <button type="button" data-preset="600000" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-navy-900 font-extrabold text-xs cursor-pointer leading-tight">
-            ₹6L <span class="block text-[10px] text-orange-600 font-bold">Max</span>
+          <button type="button" data-preset="600000" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-navy-800 font-extrabold text-xs cursor-pointer leading-tight">
+            ₹6L <span class="block text-[9px] text-orange-600 font-bold">Max</span>
           </button>
         </div>
 
-        <!-- Primary CTA -->
+        <!-- High-Contrast Orange Primary CTA -->
         <button type="button" id="getAmountCta"
-          class="w-full py-3.5 px-5 rounded-2xl bg-navy-900 hover:bg-blue-950 active:scale-[0.99] text-white font-extrabold text-base shadow-lg transition flex items-center justify-center gap-2.5 cursor-pointer">
+          class="w-full py-3.5 px-5 rounded-2xl bg-orange-500 hover:bg-orange-600 active:scale-[0.99] text-white font-extrabold text-base shadow-md shadow-orange-500/25 transition flex items-center justify-center gap-2 cursor-pointer">
           <span id="ctaLabelText">Get the Amount</span>
-          <span class="px-2 py-0.5 rounded-lg bg-orange-500 text-white text-xs font-black">→</span>
+          <span class="font-black">→</span>
         </button>
 
         <p class="text-[11px] text-center text-slate-500 mt-2.5 leading-snug">
           Subject to partner eligibility &amp; KYC verification.
-          <button type="button" data-open-modal="termsModal" class="modal-trigger underline font-bold text-navy-900 cursor-pointer">Terms apply.</button>
+          <button type="button" data-open-modal="termsModal" class="modal-trigger underline font-bold text-navy-800 cursor-pointer">Terms apply.</button>
         </p>
       </div>
     </main>
 
     <!-- BELOW THE FOLD: SEO & FAQ -->
-    <section class="py-12 px-4 bg-white border-b border-slate-200">
-      <div class="max-w-3xl mx-auto space-y-6">
-        <div class="space-y-2">
-          <h2 class="text-xl sm:text-2xl font-black text-navy-900">Cash Count – Online Credit Limit &amp; Loan Eligibility Estimator</h2>
+    <section class="py-10 px-4 bg-white border-b border-slate-200">
+      <div class="max-w-3xl mx-auto space-y-5">
+        <div class="space-y-1.5">
+          <h2 class="text-lg sm:text-xl font-black text-navy-800">Cash Count – Online Credit Limit &amp; Loan Eligibility Estimator</h2>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
             Cash Count lets users select an illustrative credit or loan requirement from <strong>₹1,000 to ₹6,00,000</strong> and redirect directly to authorized lending or EMI card partner portals for eligibility checks and digital KYC.
           </p>
         </div>
 
-        <div class="space-y-2.5">
-          <div class="rounded-xl border border-slate-200 p-4">
-            <h3 class="font-bold text-navy-900 text-sm">Does Cash Count issue loans directly?</h3>
+        <div class="space-y-2">
+          <div class="rounded-xl border border-slate-200 p-3.5">
+            <h3 class="font-bold text-navy-800 text-xs sm:text-sm">Does Cash Count issue loans directly?</h3>
             <p class="text-xs text-slate-600 mt-1 leading-relaxed">No. Cash Count is an independent discovery and estimation tool, not a bank or NBFC. Final limit and approval depend on the partner institution and KYC verification.</p>
           </div>
-          <div class="rounded-xl border border-slate-200 p-4">
-            <h3 class="font-bold text-navy-900 text-sm">Is there any fee to use Cash Count?</h3>
+          <div class="rounded-xl border border-slate-200 p-3.5">
+            <h3 class="font-bold text-navy-800 text-xs sm:text-sm">Is there any fee to use Cash Count?</h3>
             <p class="text-xs text-slate-600 mt-1 leading-relaxed">No upfront fee is charged by Cash Count. Never share OTPs or bank passwords with anyone.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <footer class="bg-navy-900 text-slate-300 py-8 px-4">
+    <footer class="bg-navy-900 text-slate-300 py-7 px-4">
       <div class="max-w-3xl mx-auto space-y-3 text-xs">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/15">
           <span class="font-black text-white text-sm">Cash Count</span>
           <div class="flex gap-4 font-bold">
             <button type="button" data-open-modal="termsModal" class="modal-trigger underline hover:text-white cursor-pointer">Terms &amp; Conditions</button>
             <button type="button" data-open-modal="privacyModal" class="modal-trigger underline hover:text-white cursor-pointer">Privacy Policy</button>
           </div>
         </div>
-        <p class="text-[11px] text-slate-400 leading-relaxed">
+        <p class="text-[11px] text-slate-300/80 leading-relaxed">
           Disclaimer: Cash Count is an independent estimation &amp; referral tool, not a bank or NBFC. Amounts shown (₹1,000 – ₹6,00,000) are illustrative; actual eligibility, credit limits, APR, and terms depend on partner lenders and KYC completion.
         </p>
-        <p class="text-[11px] text-slate-500">© 2026 Cash Count. All Rights Reserved.</p>
+        <p class="text-[11px] text-slate-400">© 2026 Cash Count. All Rights Reserved.</p>
       </div>
     </footer>
   </div>
@@ -188,11 +189,11 @@
   <div id="adminGateModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl relative">
       <button type="button" id="closeAdminGateBtn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 font-bold text-slate-600 cursor-pointer">✕</button>
-      <h2 class="text-lg font-black text-navy-900">Cash Count Admin</h2>
-      <p class="text-xs text-slate-500 mt-1">Manage default redirect &amp; exact influencer affiliate links.</p>
+      <h2 class="text-lg font-black text-navy-800">Cash Count Admin</h2>
+      <p class="text-xs text-slate-500 mt-1">Manage single exact redirect URL &amp; influencer links.</p>
       <form id="adminGateForm" class="space-y-3.5 mt-4">
         <input type="password" id="adminPinInput" required placeholder="Enter PIN (default: ccadmin2026)"
-          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-navy-900" />
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-navy-800" />
         <p id="adminPinErr" class="hidden text-xs text-rose-600 font-bold">Invalid PIN</p>
         <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-orange-500 text-white font-extrabold text-xs cursor-pointer">
           Unlock Admin →
@@ -205,54 +206,59 @@
   <div id="adminPanelView" class="hidden min-h-screen bg-slate-100">
     <header class="bg-navy-900 text-white sticky top-0 z-40">
       <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
-        <span class="font-black text-sm sm:text-base">Cash Count • Exact Link &amp; Influencer Manager</span>
+        <span class="font-black text-sm sm:text-base">Cash Count • Link Manager</span>
         <div class="flex gap-2">
           <button type="button" id="adminToSiteBtn" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-xs cursor-pointer">Live View</button>
-          <button type="button" id="adminLockBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 font-bold text-xs cursor-pointer">Lock</button>
+          <button type="button" id="adminLockBtn" class="px-3 py-1.5 rounded-lg bg-white/15 text-white font-bold text-xs cursor-pointer">Lock</button>
         </div>
       </div>
     </header>
 
     <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
-      <!-- Default Redirect (Exact Link Preserved — No Auto p1/ref Added) -->
+      <!-- Single Default Redirect URL (No auto p1/ref or extra params unless specified) -->
       <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
-        <div>
-          <h3 class="font-black text-navy-900 text-base">Default Redirect Link (Direct Visitors)</h3>
-          <p class="text-[11px] text-slate-500 mt-0.5">
-            Redirects to your exact link without auto-adding <code>p1</code> or <code>ref</code>. Leave <strong>Optional Amount Param</strong> blank if you want zero extra parameters appended.
-          </p>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-black text-navy-800 text-base">Main Redirect URL (Exact Link — Untouched)</h3>
+            <p class="text-[11px] text-slate-500 mt-0.5">
+              Used for direct visitors without an influencer code. <code>p1</code> or <code>ref</code> is never auto-added.
+            </p>
+          </div>
+          <button type="button" id="resetDeviceCacheBtn" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] cursor-pointer">
+            Clear Saved Browser Cache
+          </button>
         </div>
         <form id="defaultUrlForm" class="grid sm:grid-cols-12 gap-3">
-          <input type="url" id="defaultUrlField" required placeholder="Paste exact client/affiliate link here..."
-            class="sm:col-span-7 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-medium" />
-          <input type="text" id="amountParamField" placeholder="Optional amount param (leave blank for none)"
-            class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold" />
-          <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-navy-900 hover:bg-orange-500 text-white font-extrabold text-xs cursor-pointer">Save</button>
+          <input type="url" id="defaultUrlField" required placeholder="Paste exact redirect URL here..."
+            class="sm:col-span-9 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-medium" />
+          <button type="submit" class="sm:col-span-3 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xs cursor-pointer">
+            Save Exact Link
+          </button>
         </form>
       </div>
 
-      <!-- Add / Manage Influencers (Influencer Name + Exact Generated Affiliate Link) -->
+      <!-- Add / Manage Influencers -->
       <div class="grid md:grid-cols-12 gap-6 items-start">
         <div class="md:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
-          <h3 id="subFormHeading" class="font-black text-navy-900 text-base">Add Influencer</h3>
+          <h3 id="subFormHeading" class="font-black text-navy-800 text-base">Add Influencer</h3>
           <p class="text-[11px] text-slate-500">
-            Enter Influencer Name / ID and paste the exact affiliate link generated for that influencer. It will never be overwritten with <code>p1</code> or <code>ref</code>.
+            Enter Influencer Name/ID and their exact client-generated affiliate URL.
           </p>
           <form id="subLinkForm" class="space-y-3">
             <input type="hidden" id="editingCode" value="" />
             <div>
-              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Influencer Name / ID</label>
-              <input type="text" id="subCodeField" required placeholder="e.g. Sr022 or Kalyan"
+              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Influencer Name / Code</label>
+              <input type="text" id="subCodeField" required placeholder="e.g. kalyan or inf01"
                 class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold" />
               <div id="subPreviewText" class="text-[11px] text-blue-600 font-semibold mt-1 break-all"></div>
             </div>
             <div>
-              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Influencer Affiliate Redirect Link (Exact URL)</label>
-              <input type="url" id="subTargetField" required placeholder="Paste exact influencer link..."
+              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Influencer Exact Affiliate Link</label>
+              <input type="url" id="subTargetField" required placeholder="Paste exact affiliate link..."
                 class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-medium" />
             </div>
             <div class="flex gap-2">
-              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xs cursor-pointer">
+              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-navy-900 hover:bg-orange-500 text-white font-extrabold text-xs cursor-pointer">
                 Save Influencer
               </button>
               <button type="button" id="cancelSubEditBtn" class="hidden px-3 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">
@@ -264,7 +270,7 @@
 
         <div class="md:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="font-black text-navy-900 text-base">Influencers (<span id="subCountText">0</span>)</h3>
+            <h3 class="font-black text-navy-800 text-base">Influencer Links (<span id="subCountText">0</span>)</h3>
             <button type="button" id="copyConfigBtn" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-orange-500 text-white font-bold text-[11px] cursor-pointer">
               Copy DEFAULT_CONFIG
             </button>
@@ -279,7 +285,7 @@
   <div id="termsModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 max-h-[82vh] overflow-y-auto space-y-3 text-xs text-slate-600 leading-relaxed">
       <div class="flex justify-between items-center pb-2 border-b">
-        <h3 class="font-black text-navy-900 text-base">Terms &amp; Conditions</h3>
+        <h3 class="font-black text-navy-800 text-base">Terms &amp; Conditions</h3>
         <button type="button" class="close-m w-7 h-7 rounded-full bg-slate-100 font-bold cursor-pointer">✕</button>
       </div>
       <p><strong>1. Platform Role:</strong> Cash Count is an independent estimation and referral platform, not a bank, NBFC, or direct lender.</p>
@@ -292,7 +298,7 @@
   <div id="privacyModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 max-h-[82vh] overflow-y-auto space-y-3 text-xs text-slate-600 leading-relaxed">
       <div class="flex justify-between items-center pb-2 border-b">
-        <h3 class="font-black text-navy-900 text-base">Privacy Policy</h3>
+        <h3 class="font-black text-navy-800 text-base">Privacy Policy</h3>
         <button type="button" class="close-m w-7 h-7 rounded-full bg-slate-100 font-bold cursor-pointer">✕</button>
       </div>
       <p>Cash Count does not collect PAN, Aadhaar, bank details, or OTPs on this page. Information submitted after redirection is governed by the destination partner's privacy policy.</p>
@@ -301,11 +307,10 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const STORAGE_KEY = 'cashcount_v3_store';
+      const STORAGE_KEY = 'cashcount_final_v4';
       const DEFAULT_CONFIG = {
         adminPin: 'ccadmin2026',
         defaultRedirectUrl: 'https://ck.monetizedeal.com/c?o=609400845c31a47c0b733516&a=69c00d1e5ded927554',
-        amountParamName: '',
         subLinks: []
       };
 
@@ -316,9 +321,8 @@
           const p = JSON.parse(raw);
           return {
             adminPin: p.adminPin || DEFAULT_CONFIG.adminPin,
-            defaultRedirectUrl: p.defaultRedirectUrl !== undefined ? p.defaultRedirectUrl : DEFAULT_CONFIG.defaultRedirectUrl,
-            amountParamName: p.amountParamName !== undefined ? p.amountParamName : DEFAULT_CONFIG.amountParamName,
-            subLinks: Array.isArray(p.subLinks) ? p.subLinks : DEFAULT_CONFIG.subLinks
+            defaultRedirectUrl: p.defaultRedirectUrl || DEFAULT_CONFIG.defaultRedirectUrl,
+            subLinks: Array.isArray(p.subLinks) ? p.subLinks : []
           };
         } catch { return JSON.parse(JSON.stringify(DEFAULT_CONFIG)); }
       })();
@@ -383,7 +387,7 @@
           const active = parseInt(btn.dataset.preset, 10) === n;
           btn.className = active
             ? 'preset-btn py-2 px-1 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-600 font-extrabold text-xs cursor-pointer'
-            : 'preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-navy-900 font-extrabold text-xs cursor-pointer';
+            : 'preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-navy-800 font-extrabold text-xs cursor-pointer';
         });
       }
 
@@ -391,26 +395,18 @@
       presetBtns.forEach((b) => b.addEventListener('click', () => setAmount(b.dataset.preset)));
       setAmount(350000);
 
-      // Exact Redirect (Never auto-appends p1 or ref)
+      // Exact Redirect — Zero modification to URL, no p1 or ref added
       const params = new URLSearchParams(window.location.search);
       const creatorKey = slugCode(params.get('c') || params.get('ref') || params.get('id') || '');
 
-      function buildExactRedirectUrl(amount) {
-        let exactUrl = state.defaultRedirectUrl;
+      function resolveExactDestination() {
         if (creatorKey) {
-          const match = state.subLinks.find((item) => slugCode(item.code) === creatorKey);
-          if (match && match.redirectUrl) {
-            exactUrl = match.redirectUrl;
+          const hit = state.subLinks.find((item) => slugCode(item.code) === creatorKey);
+          if (hit && hit.redirectUrl && hit.redirectUrl.trim()) {
+            return hit.redirectUrl.trim();
           }
         }
-
-        const optAmountParam = (state.amountParamName || '').trim();
-        if (!optAmountParam) {
-          return exactUrl;
-        }
-
-        const sep = exactUrl.includes('?') ? '&' : '?';
-        return `${exactUrl}${sep}${encodeURIComponent(optAmountParam)}=${encodeURIComponent(amount)}`;
+        return (state.defaultRedirectUrl || DEFAULT_CONFIG.defaultRedirectUrl).trim();
       }
 
       let busy = false;
@@ -419,7 +415,7 @@
       ctaBtn.addEventListener('click', () => {
         if (busy) return;
         busy = true;
-        const dest = buildExactRedirectUrl(slider.value);
+        const dest = resolveExactDestination();
         ctaLabelText.textContent = 'Redirecting';
         setTimeout(() => { window.location.href = dest; }, 200);
       });
@@ -487,9 +483,15 @@
       document.getElementById('defaultUrlForm').addEventListener('submit', (e) => {
         e.preventDefault();
         state.defaultRedirectUrl = document.getElementById('defaultUrlField').value.trim();
-        state.amountParamName = document.getElementById('amountParamField').value.trim();
         persist();
-        toast('Default link saved (exact URL preserved)');
+        toast('Exact redirect URL saved');
+      });
+
+      document.getElementById('resetDeviceCacheBtn').addEventListener('click', () => {
+        ['cashcount_redirect_cms_v1', 'cashcount_v2_store', 'cashcount_v3_store', STORAGE_KEY].forEach((k) => localStorage.removeItem(k));
+        state = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+        renderAdmin();
+        toast('Cache cleared & synced with DEFAULT_CONFIG');
       });
 
       const subCodeField = document.getElementById('subCodeField');
@@ -536,13 +538,12 @@
 
       function renderAdmin() {
         document.getElementById('defaultUrlField').value = state.defaultRedirectUrl;
-        document.getElementById('amountParamField').value = state.amountParamName;
         document.getElementById('subCountText').textContent = state.subLinks.length;
         updateSubPreview();
 
         const box = document.getElementById('subLinksList');
         if (!state.subLinks.length) {
-          box.innerHTML = `<div class="py-6 text-center text-slate-400">No influencers added yet.</div>`;
+          box.innerHTML = `<div class="py-6 text-center text-slate-400">No influencer links added yet.</div>`;
           return;
         }
 
@@ -553,7 +554,7 @@
             <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div class="min-w-0">
                 <span class="px-2 py-0.5 rounded bg-orange-100 text-orange-700 font-extrabold text-[11px]">${esc(item.label || item.code)}</span>
-                <div class="font-mono text-[11px] text-navy-900 truncate mt-1">${esc(shareLink)}</div>
+                <div class="font-mono text-[11px] text-navy-800 truncate mt-1">${esc(shareLink)}</div>
                 <div class="text-[10px] text-slate-400 truncate">→ ${esc(item.redirectUrl)}</div>
               </div>
               <div class="flex gap-1.5 shrink-0">
