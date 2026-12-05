@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cash Count – Instant Credit Limit &amp; EMI Eligibility Check (₹1,000 – ₹6,00,000)</title>
+  <meta name="description" content="Set your desired credit limit from ₹1,000 up to ₹6,00,000 on Cash Count and check instant digital loan or EMI eligibility through partner portals." />
+  <meta name="robots" content="index, follow" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Cash Count?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cash Count is an independent financial discovery and credit limit estimation tool helping users indicate requirements from ₹1,000 to ₹6,00,000 before proceeding to partner portals."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the limit selected on the slider guaranteed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Final approval and credit limit depend on the partner lender's eligibility criteria, credit check, and KYC verification."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Telugu:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'Noto Sans Telugu', 'sans-serif'] },
+          colors: { navy: { 900: '#0B132B', 800: '#1C2541' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans Telugu', sans-serif; background: #FFFFFF; color: #0B132B; }
+    .soft-grid {
+      background-color: #F8FAFC;
+      background-image: radial-gradient(#CBD5E1 0.85px, transparent 0.85px);
+      background-size: 20px 20px;
+    }
+    .card-elevated { box-shadow: 0 20px 50px -12px rgba(11, 19, 43, 0.14); }
+    input[type=range].cc-slider {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 10px;
+      border-radius: 999px; background: #E2E8F0; outline: none; cursor: pointer;
+    }
+    input[type=range].cc-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 30px; height: 30px;
+      border-radius: 50%; background: #F97316; border: 4px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.5); cursor: pointer;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-orange-500 selection:text-white overflow-x-hidden">
+
+  <div id="toastBanner" class="fixed top-4 right-4 z-[100] hidden">
+    <div class="bg-navy-900 text-white px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold flex items-center gap-2">
+      <span class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center">✓</span>
+      <span id="toastMessage">Saved</span>
+    </div>
+  </div>
+
+  <!-- PUBLIC VIEW -->
+  <div id="publicView">
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
+      <div class="max-w-4xl mx-auto px-4 h-14 sm:h-16 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full bg-navy-900 text-white font-black text-base flex items-center justify-center">₹</span>
+          <span class="font-black text-navy-900 text-lg tracking-tight">Cash Count</span>
+        </a>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
+          Instant Limit Check
+        </span>
+      </div>
+    </header>
+
+    <!-- SINGLE-SCREEN MOBILE-FIRST SLIDER (No scroll required to try) -->
+    <main class="soft-grid min-h-[calc(100vh-4rem)] flex items-center py-5 sm:py-10 px-4 border-b border-slate-200">
+      <div class="w-full max-w-md mx-auto bg-white rounded-[28px] border border-slate-200 p-5 sm:p-7 card-elevated relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-navy-900 via-blue-600 to-orange-500"></div>
+
+        <div class="text-center space-y-1.5">
+          <h1 class="text-xl sm:text-2xl font-extrabold text-navy-900 leading-snug">
+            మీకు ఎంత క్రెడిట్ లిమిట్ కావాలో సెట్ చేసుకోండి!
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium">
+            Slide from <strong>₹1,000</strong> up to <strong>₹6,00,000</strong> &amp; tap to continue
+          </p>
+        </div>
+
+        <div class="mt-4 mb-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
+          <div class="flex items-center justify-center gap-2 flex-wrap">
+            <span id="liveAmountText" class="text-3xl sm:text-4xl font-black text-navy-900 tracking-tight">₹3,50,000</span>
+            <span id="tierTag" class="px-2.5 py-0.5 rounded-full bg-orange-500 text-white text-[11px] font-extrabold">Popular Limit</span>
+          </div>
+        </div>
+
+        <div class="space-y-2 my-4">
+          <input type="range" id="amountSlider" class="cc-slider" min="1000" max="600000" step="1000" value="350000" aria-label="Credit limit slider" />
+          <div class="flex justify-between text-[11px] font-bold text-slate-500">
+            <span>₹1,000</span>
+            <span id="sliderCurrentLabel" class="text-navy-900 font-extrabold">₹3,50,000</span>
+            <span>₹6,00,000</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 mb-5">
+          <button type="button" data-preset="50000" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-navy-900 font-extrabold text-xs cursor-pointer">₹50K</button>
+          <button type="button" data-preset="150000" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-navy-900 font-extrabold text-xs cursor-pointer">₹1.5L</button>
+          <button type="button" data-preset="350000" class="preset-btn py-2 px-1 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-600 font-extrabold text-xs cursor-pointer">₹3.5L</button>
+          <button type="button" data-preset="600000" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-navy-900 font-extrabold text-xs cursor-pointer">₹6L Max</button>
+        </div>
+
+        <button type="button" id="getAmountCta"
+          class="w-full py-3.5 sm:py-4 px-5 rounded-2xl bg-navy-900 hover:bg-blue-950 active:scale-[0.99] text-white font-extrabold text-base shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>Get the Amount</span>
+          <span class="px-2 py-0.5 rounded-lg bg-orange-500 text-white text-xs font-black">→</span>
+        </button>
+
+        <p class="text-[11px] text-center text-slate-500 mt-3 leading-snug">
+          Subject to partner eligibility &amp; KYC verification.
+          <button type="button" data-open-modal="termsModal" class="modal-trigger underline font-bold text-navy-900 cursor-pointer">Terms apply.</button>
+        </p>
+      </div>
+    </main>
+
+    <!-- BELOW THE FOLD: SEO & FAQ -->
+    <section class="py-12 px-4 bg-white border-b border-slate-200">
+      <div class="max-w-3xl mx-auto space-y-6">
+        <div class="space-y-2">
+          <h2 class="text-xl sm:text-2xl font-black text-navy-900">Cash Count – Online Credit Limit &amp; Loan Eligibility Estimator</h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Cash Count lets users select an illustrative credit or loan requirement from <strong>₹1,000 to ₹6,00,000</strong> and redirect directly to authorized lending or EMI card partner portals for eligibility checks and digital KYC.
+          </p>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="rounded-xl border border-slate-200 p-4">
+            <h3 class="font-bold text-navy-900 text-sm">Does Cash Count issue loans directly?</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">No. Cash Count is an independent discovery and estimation tool, not a bank or NBFC. Final limit and approval depend on the partner institution and KYC verification.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-4">
+            <h3 class="font-bold text-navy-900 text-sm">Is there any fee to use Cash Count?</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">No upfront fee is charged by Cash Count. Never share OTPs or bank passwords with anyone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-navy-900 text-slate-300 py-8 px-4">
+      <div class="max-w-3xl mx-auto space-y-3 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+          <span class="font-black text-white text-sm">Cash Count</span>
+          <div class="flex gap-4 font-bold">
+            <button type="button" data-open-modal="termsModal" class="modal-trigger underline hover:text-white cursor-pointer">Terms &amp; Conditions</button>
+            <button type="button" data-open-modal="privacyModal" class="modal-trigger underline hover:text-white cursor-pointer">Privacy Policy</button>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          Disclaimer: Cash Count is an independent estimation &amp; referral tool, not a bank or NBFC. Amounts shown (₹1,000 – ₹6,00,000) are illustrative; actual eligibility, credit limits, APR, and terms depend on partner lenders and KYC completion.
+        </p>
+        <p class="text-[11px] text-slate-500">© 2026 Cash Count. All Rights Reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ADMIN LOGIN MODAL (?admin=true or #admin) -->
+  <div id="adminGateModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl relative">
+      <button type="button" id="closeAdminGateBtn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 font-bold text-slate-600 cursor-pointer">✕</button>
+      <h2 class="text-lg font-black text-navy-900">Cash Count Admin</h2>
+      <p class="text-xs text-slate-500 mt-1">Manage default redirect URL &amp; per-influencer sub-links.</p>
+      <form id="adminGateForm" class="space-y-3.5 mt-4">
+        <input type="password" id="adminPinInput" required placeholder="Enter PIN (default: ccadmin2026)"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-navy-900" />
+        <p id="adminPinErr" class="hidden text-xs text-rose-600 font-bold">Invalid PIN</p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-orange-500 text-white font-extrabold text-xs cursor-pointer">
+          Unlock Admin →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div id="adminPanelView" class="hidden min-h-screen bg-slate-100">
+    <header class="bg-navy-900 text-white sticky top-0 z-40">
+      <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
+        <span class="font-black text-sm sm:text-base">Cash Count • Redirect &amp; Sub-Link Manager</span>
+        <div class="flex gap-2">
+          <button type="button" id="adminToSiteBtn" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-xs cursor-pointer">Live View</button>
+          <button type="button" id="adminLockBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 font-bold text-xs cursor-pointer">Lock</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+      <!-- Default Redirect -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
+        <h3 class="font-black text-navy-900 text-base">Default Redirect URL (Direct Traffic)</h3>
+        <form id="defaultUrlForm" class="grid sm:grid-cols-12 gap-3">
+          <input type="url" id="defaultUrlField" required placeholder="https://..."
+            class="sm:col-span-7 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-medium" />
+          <input type="text" id="amountParamField" value="p2" placeholder="Amount param (e.g. p2)"
+            class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold" />
+          <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-navy-900 hover:bg-orange-500 text-white font-extrabold text-xs cursor-pointer">Save</button>
+        </form>
+      </div>
+
+      <!-- Sub-Links Generator & Table -->
+      <div class="grid md:grid-cols-12 gap-6 items-start">
+        <div class="md:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
+          <h3 id="subFormHeading" class="font-black text-navy-900 text-base">Add Influencer Sub-Link</h3>
+          <form id="subLinkForm" class="space-y-3">
+            <input type="hidden" id="editingCode" value="" />
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Sub-Code (?ref=)</label>
+              <input type="text" id="subCodeField" required placeholder="e.g. inf01"
+                class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold" />
+              <div id="subPreviewText" class="text-[11px] text-blue-600 font-semibold mt-1 break-all"></div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Client Affiliate Link for This Code</label>
+              <input type="url" id="subTargetField" required placeholder="https://..."
+                class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-medium" />
+            </div>
+            <div class="flex gap-2">
+              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xs cursor-pointer">
+                Save Sub-Link
+              </button>
+              <button type="button" id="cancelSubEditBtn" class="hidden px-3 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="md:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-black text-navy-900 text-base">Sub-Links (<span id="subCountText">0</span>)</h3>
+            <button type="button" id="copyConfigBtn" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-orange-500 text-white font-bold text-[11px] cursor-pointer">
+              Copy DEFAULT_CONFIG
+            </button>
+          </div>
+          <div id="subLinksList" class="divide-y divide-slate-100 text-xs"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- TERMS & PRIVACY MODALS -->
+  <div id="termsModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 max-h-[82vh] overflow-y-auto space-y-3 text-xs text-slate-600 leading-relaxed">
+      <div class="flex justify-between items-center pb-2 border-b">
+        <h3 class="font-black text-navy-900 text-base">Terms &amp; Conditions</h3>
+        <button type="button" class="close-m w-7 h-7 rounded-full bg-slate-100 font-bold cursor-pointer">✕</button>
+      </div>
+      <p><strong>1. Platform Role:</strong> Cash Count is an independent estimation and referral platform, not a bank, NBFC, or direct lender.</p>
+      <p><strong>2. Multi-Campaign Redirects:</strong> Clicking <strong>Get the Amount</strong> redirects to partner loan, EMI card, or credit portals depending on the active campaign/sub-link. All terms, interest/APR, fees, and approvals are governed by the partner institution.</p>
+      <p><strong>3. Illustrative Slider:</strong> Slider amounts (₹1,000 – ₹6,00,000) are illustrative only and do not guarantee sanction or credit limit. Approval requires partner eligibility &amp; KYC verification.</p>
+      <p><strong>4. No Upfront Charges:</strong> Cash Count charges zero upfront fees. Never share OTPs or banking credentials.</p>
+    </div>
+  </div>
+
+  <div id="privacyModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 max-h-[82vh] overflow-y-auto space-y-3 text-xs text-slate-600 leading-relaxed">
+      <div class="flex justify-between items-center pb-2 border-b">
+        <h3 class="font-black text-navy-900 text-base">Privacy Policy</h3>
+        <button type="button" class="close-m w-7 h-7 rounded-full bg-slate-100 font-bold cursor-pointer">✕</button>
+      </div>
+      <p>Cash Count does not collect PAN, Aadhaar, bank details, or OTPs on this page. Non-sensitive referral (`?ref=`) and slider parameters may be passed to partner links for campaign attribution. Data entered on partner sites is governed by their privacy policies.</p>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const STORAGE_KEY = 'cashcount_v2_store';
+      const DEFAULT_CONFIG = {
+        adminPin: 'ccadmin2026',
+        defaultRedirectUrl: 'https://advertisemarket.co.in/click?pub_id=204&camp_id=10&p1=organic',
+        amountParamName: 'p2',
+        subLinks: [
+          { code: 'inf01', redirectUrl: 'https://advertisemarket.co.in/click?pub_id=204&camp_id=10&p1=inf01' }
+        ]
+      };
+
+      let state = (() => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+          const p = JSON.parse(raw);
+          return {
+            adminPin: p.adminPin || DEFAULT_CONFIG.adminPin,
+            defaultRedirectUrl: p.defaultRedirectUrl || DEFAULT_CONFIG.defaultRedirectUrl,
+            amountParamName: p.amountParamName || DEFAULT_CONFIG.amountParamName,
+            subLinks: Array.isArray(p.subLinks) ? p.subLinks : DEFAULT_CONFIG.subLinks
+          };
+        } catch { return JSON.parse(JSON.stringify(DEFAULT_CONFIG)); }
+      })();
+
+      let unlocked = false;
+      function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+      function toast(msg) {
+        const b = document.getElementById('toastBanner');
+        document.getElementById('toastMessage').textContent = msg;
+        b.classList.remove('hidden');
+        clearTimeout(window._t);
+        window._t = setTimeout(() => b.classList.add('hidden'), 2500);
+      }
+
+      function copyText(txt, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast(msg || 'Copied!');
+      }
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      // Slider
+      const slider = document.getElementById('amountSlider');
+      const liveAmt = document.getElementById('liveAmountText');
+      const midLbl = document.getElementById('sliderCurrentLabel');
+      const tierTag = document.getElementById('tierTag');
+      const presetBtns = document.querySelectorAll('.preset-btn');
+
+      function setAmount(v) {
+        const n = Math.min(600000, Math.max(1000, parseInt(v, 10) || 1000));
+        slider.value = n;
+        const fmt = '₹' + n.toLocaleString('en-IN');
+        liveAmt.textContent = fmt;
+        midLbl.textContent = fmt;
+        const pct = ((n - 1000) / (600000 - 1000)) * 100;
+        slider.style.background = `linear-gradient(to right, #F97316 0%, #F97316 ${pct}%, #E2E8F0 ${pct}%, #E2E8F0 100%)`;
+
+        if (n <= 75000) {
+          tierTag.textContent = 'Starter Limit';
+          tierTag.className = 'px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-extrabold';
+        } else if (n < 500000) {
+          tierTag.textContent = 'Popular Limit';
+          tierTag.className = 'px-2.5 py-0.5 rounded-full bg-orange-500 text-white text-[11px] font-extrabold';
+        } else {
+          tierTag.textContent = 'Max Eligibility';
+          tierTag.className = 'px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold';
+        }
+
+        presetBtns.forEach((btn) => {
+          const active = parseInt(btn.dataset.preset, 10) === n;
+          btn.className = active
+            ? 'preset-btn py-2 px-1 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-600 font-extrabold text-xs cursor-pointer'
+            : 'preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-navy-900 font-extrabold text-xs cursor-pointer';
+        });
+      }
+
+      slider.addEventListener('input', (e) => setAmount(e.target.value));
+      presetBtns.forEach((b) => b.addEventListener('click', () => setAmount(b.dataset.preset)));
+      setAmount(350000);
+
+      // Redirect resolution
+      const params = new URLSearchParams(window.location.search);
+      const refCode = (params.get('ref') || params.get('id') || params.get('p1') || '').trim().toLowerCase();
+
+      function buildRedirectUrl(amount) {
+        let target = state.defaultRedirectUrl;
+        if (refCode) {
+          const hit = state.subLinks.find((x) => x.code.toLowerCase() === refCode);
+          if (hit && hit.redirectUrl) target = hit.redirectUrl;
+        }
+        const key = (state.amountParamName || 'p2').trim() || 'p2';
+        try {
+          const u = new URL(target);
+          u.searchParams.set(key, String(amount));
+          if (refCode && !u.searchParams.has('p1')) u.searchParams.set('p1', refCode);
+          return u.toString();
+        } catch {
+          const sep = target.includes('?') ? '&' : '?';
+          return `${target}${sep}${encodeURIComponent(key)}=${encodeURIComponent(amount)}`;
+        }
+      }
+
+      let busy = false;
+      const ctaBtn = document.getElementById('getAmountCta');
+      ctaBtn.addEventListener('click', () => {
+        if (busy) return;
+        busy = true;
+        const amt = slider.value;
+        const dest = buildRedirectUrl(amt);
+        ctaBtn.textContent = 'Redirecting...';
+        setTimeout(() => { window.location.href = dest; }, 250);
+      });
+
+      // Modals
+      document.querySelectorAll('.modal-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const m = document.getElementById(btn.dataset.openModal);
+          if (m) m.classList.remove('hidden');
+        });
+      });
+      document.querySelectorAll('.close-m').forEach((btn) => {
+        btn.addEventListener('click', () => btn.closest('.modal-backdrop').classList.add('hidden'));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach((m) => {
+        m.addEventListener('click', (e) => { if (e.target === m) m.classList.add('hidden'); });
+      });
+
+      // Admin via ?admin=true or #admin
+      function openAdmin() {
+        if (unlocked) {
+          document.getElementById('publicView').classList.add('hidden');
+          document.getElementById('adminPanelView').classList.remove('hidden');
+          renderAdmin();
+        } else {
+          document.getElementById('adminPinErr').classList.add('hidden');
+          document.getElementById('adminPinInput').value = '';
+          document.getElementById('adminGateModal').classList.remove('hidden');
+        }
+      }
+
+      function checkRoute() {
+        if (params.get('admin') === 'true' || window.location.hash.toLowerCase() === '#admin') {
+          openAdmin();
+        }
+      }
+      window.addEventListener('hashchange', checkRoute);
+
+      document.getElementById('closeAdminGateBtn').addEventListener('click', () => {
+        document.getElementById('adminGateModal').classList.add('hidden');
+      });
+
+      document.getElementById('adminGateForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (document.getElementById('adminPinInput').value.trim() === state.adminPin) {
+          unlocked = true;
+          document.getElementById('adminGateModal').classList.add('hidden');
+          openAdmin();
+        } else {
+          document.getElementById('adminPinErr').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('adminToSiteBtn').addEventListener('click', () => {
+        document.getElementById('adminPanelView').classList.add('hidden');
+        document.getElementById('publicView').classList.remove('hidden');
+      });
+
+      document.getElementById('adminLockBtn').addEventListener('click', () => {
+        unlocked = false;
+        document.getElementById('adminPanelView').classList.add('hidden');
+        document.getElementById('publicView').classList.remove('hidden');
+      });
+
+      document.getElementById('defaultUrlForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.defaultRedirectUrl = document.getElementById('defaultUrlField').value.trim();
+        state.amountParamName = document.getElementById('amountParamField').value.trim() || 'p2';
+        persist();
+        toast('Default redirect saved');
+      });
+
+      const subCodeField = document.getElementById('subCodeField');
+      const subPreviewText = document.getElementById('subPreviewText');
+      const baseOrigin = window.location.origin + window.location.pathname;
+
+      function updateSubPreview() {
+        const clean = subCodeField.value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '') || 'inf01';
+        subPreviewText.textContent = `${baseOrigin}?ref=${clean}`;
+      }
+      subCodeField.addEventListener('input', updateSubPreview);
+
+      function resetSubForm() {
+        document.getElementById('subLinkForm').reset();
+        document.getElementById('editingCode').value = '';
+        document.getElementById('subFormHeading').textContent = 'Add Influencer Sub-Link';
+        document.getElementById('cancelSubEditBtn').classList.add('hidden');
+        updateSubPreview();
+      }
+      document.getElementById('cancelSubEditBtn').addEventListener('click', resetSubForm);
+
+      document.getElementById('subLinkForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const orig = document.getElementById('editingCode').value.trim().toLowerCase();
+        const code = subCodeField.value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+        const redirectUrl = document.getElementById('subTargetField').value.trim();
+        if (!code) return;
+
+        const entry = { code, redirectUrl };
+        if (orig) {
+          const i = state.subLinks.findIndex((x) => x.code === orig);
+          if (i !== -1) state.subLinks[i] = entry;
+        } else {
+          const ex = state.subLinks.findIndex((x) => x.code === code);
+          if (ex !== -1) state.subLinks[ex] = entry;
+          else state.subLinks.unshift(entry);
+        }
+        persist();
+        resetSubForm();
+        renderAdmin();
+        toast('Sub-link saved');
+      });
+
+      function renderAdmin() {
+        document.getElementById('defaultUrlField').value = state.defaultRedirectUrl;
+        document.getElementById('amountParamField').value = state.amountParamName;
+        document.getElementById('subCountText').textContent = state.subLinks.length;
+        updateSubPreview();
+
+        const box = document.getElementById('subLinksList');
+        if (!state.subLinks.length) {
+          box.innerHTML = `<div class="py-6 text-center text-slate-400">No sub-links yet.</div>`;
+          return;
+        }
+
+        box.innerHTML = state.subLinks.map((item) => {
+          const fullLink = `${baseOrigin}?ref=${encodeURIComponent(item.code)}`;
+          return `
+            <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="px-2 py-0.5 rounded bg-orange-100 text-orange-700 font-mono font-extrabold text-[11px]">?ref=${esc(item.code)}</span>
+                <div class="font-mono text-[11px] text-navy-900 truncate mt-1">${esc(fullLink)}</div>
+                <div class="text-[10px] text-slate-400 truncate">→ ${esc(item.redirectUrl)}</div>
+              </div>
+              <div class="flex gap-1.5 shrink-0">
+                <button type="button" data-cp="${esc(fullLink)}" class="cp-btn px-2.5 py-1 rounded bg-navy-900 text-white font-bold text-[11px] cursor-pointer">Copy</button>
+                <button type="button" data-ed="${esc(item.code)}" class="ed-btn px-2.5 py-1 rounded bg-blue-50 text-blue-700 font-bold text-[11px] cursor-pointer">Edit</button>
+                <button type="button" data-rm="${esc(item.code)}" class="rm-btn px-2.5 py-1 rounded bg-rose-50 text-rose-600 font-bold text-[11px] cursor-pointer">Del</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.cp-btn').forEach((b) => b.addEventListener('click', () => copyText(b.dataset.cp, 'Link copied')));
+        document.querySelectorAll('.ed-btn').forEach((b) => b.addEventListener('click', () => {
+          const found = state.subLinks.find((x) => x.code === b.dataset.ed);
+          if (!found) return;
+          document.getElementById('editingCode').value = found.code;
+          subCodeField.value = found.code;
+          document.getElementById('subTargetField').value = found.redirectUrl;
+          document.getElementById('subFormHeading').textContent = `Edit ?ref=${found.code}`;
+          document.getElementById('cancelSubEditBtn').classList.remove('hidden');
+          updateSubPreview();
+        }));
+        document.querySelectorAll('.rm-btn').forEach((b) => b.addEventListener('click', () => {
+          state.subLinks = state.subLinks.filter((x) => x.code !== b.dataset.rm);
+          persist();
+          renderAdmin();
+          toast('Deleted');
+        }));
+      }
+
+      document.getElementById('copyConfigBtn').addEventListener('click', () => {
+        copyText(`const DEFAULT_CONFIG = ${JSON.stringify(state, null, 2)};`, 'DEFAULT_CONFIG copied');
+      });
+
+      checkRoute();
+    });
+  </script>
+</body>
+</html>
